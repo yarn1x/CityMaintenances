@@ -25,7 +25,7 @@ namespace CityMaintenances.DesktopApp
             string password = TxtPassword.Password.Trim();
             string confirm = TxtPasswordConfirm.Password.Trim();
 
-            // Валидация
+            //Валидация
             if (string.IsNullOrEmpty(lastName) || string.IsNullOrEmpty(firstName)
                 || string.IsNullOrEmpty(phone) || string.IsNullOrEmpty(password)
                 || string.IsNullOrEmpty(confirm))
