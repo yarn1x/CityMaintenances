@@ -1,0 +1,107 @@
+﻿<Window x:Class="CityMaintenances.DesktopApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        WindowState="Maximized"
+        Title="Список заявок" 
+        Height="450" Width="800">
+    
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        
+        <Border Grid.Row="0" Background="#2C3E50" Padding="10" CornerRadius="5" Margin="0,0,0,10">
+            <Grid>
+                <TextBlock x:Name="TxtUserInfo" Text="Сотрудник: Администратор" Foreground="White" FontSize="16" FontWeight="Bold" VerticalAlignment="Center"/>
+            </Grid>
+        </Border>
+
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,10">
+            <TextBlock Text="Фильтр по статусу:" VerticalAlignment="Center" Margin="0,0,10,0" FontWeight="Bold"/>
+            <ComboBox x:Name="CmbStatusFilter" Width="180" Height="30" SelectionChanged="CmbStatusFilter_SelectionChanged"
+                      ToolTip="Выберите статус для фильтрации списка заявок"/>
+            <Button Content="Обновить" Width="100" Height="30" Margin="10,0,0,0" Background="#3498DB" Foreground="White"
+                    BorderThickness="0" Click="BtnRefresh_Click" ToolTip="Обновить список всех заявок"/>
+            <Button Content="Экспорт в Excel" Width="150" Height="30" Margin="10,0,0,0" Background="#27AE60" Foreground="White"
+                    BorderThickness="0" Click="BtnExportExcel_Click"
+                    ToolTip="Выгрузить весь список заявок (с учётом фильтра) в файл .xlsx"/>
+        </StackPanel>
+
+
+        <DataGrid x:Name="DgRequests" Grid.Row="2" AutoGenerateColumns="False" IsReadOnly="True" 
+                  GridLinesVisibility="Horizontal" HeadersVisibility="Column" Background="White" RowHeight="35">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="№" Binding="{Binding RequestID}" Width="50"/>
+                <DataGridTextColumn Header="Тема заявки" Binding="{Binding Title}" Width="*"/>
+                <DataGridTextColumn Header="Адрес" Binding="{Binding Address}" Width="1.5*"/>
+                <DataGridTextColumn Header="Заявитель" Binding="{Binding FullName}" Width="1.2*"/>
+                <DataGridTextColumn Header="Дата" Binding="{Binding CreatedDate, StringFormat=\{0:dd.MM.yyyy HH:mm\}}" Width="120"/>
+
+                
+                <DataGridTemplateColumn Header="Статус" Width="110">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Border Padding="5,2" CornerRadius="3" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <Border.Style>
+                                    <Style TargetType="Border">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding StatusName}" Value="Новая">
+                                                <Setter Property="Background" Value="#E74C3C"/>
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding StatusName}" Value="В работе">
+                                                <Setter Property="Background" Value="#F39C12"/>
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding StatusName}" Value="Завершена">
+                                                <Setter Property="Background" Value="#2ECC71"/>
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding StatusName}" Value="Отклонена">
+                                                <Setter Property="Background" Value="#95A5A6"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Border.Style>
+                                <TextBlock Text="{Binding StatusName}" Foreground="White" FontWeight="Bold" HorizontalAlignment="Center"/>
+                            </Border>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+
+                
+                <DataGridTemplateColumn Header="Действие" Width="100">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Button Content="Подробнее" Background="#2980B9" Foreground="White" BorderThickness="0" 
+                                    Padding="5,2" Click="BtnDetails_Click" Tag="{Binding RequestID}"
+                                    ToolTip="Перейти к просмотру подробной информации и изменению статуса"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+
+                
+                <DataGridTemplateColumn Header="Экспорт" Width="160">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal">
+                                <Button Content="Word" Background="#2C3E50" Foreground="White" BorderThickness="0"
+                                        Padding="5,2" Margin="0,0,4,0" Click="BtnExportWord_Click" Tag="{Binding RequestID}"
+                                        ToolTip="Выгрузить эту заявку в файл .docx"/>
+                                <Button Content="Печать" Foreground="White" BorderThickness="0"
+                                        Padding="6,2" Click="BtnPrintRequest_Click" Tag="{Binding RequestID}"
+                                        ToolTip="Отправить эту заявку на печать" Background="Gray"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                
+                
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</Window>
