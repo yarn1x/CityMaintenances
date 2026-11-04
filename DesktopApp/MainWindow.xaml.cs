@@ -304,7 +304,7 @@ namespace CityMaintenances.DesktopApp
 
             int requestId = Convert.ToInt32(btn.Tag);
 
-            // Загружаем полные данные заявки (в DataGrid нет Description)
+            //Загружаем полные данные заявки (в DataGrid нет Description)
             string title = "", description = "", address = "", fullName = "", statusName = "";
             DateTime createdDate = DateTime.Now;
 
